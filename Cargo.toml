@@ -21,7 +21,7 @@ open = { version = "5.4.4", features = ["shellexecute-on-windows"] }
 rand = "0.10.3"
 reqwest = { version = "0.13.5", default-features = false, features = ["native-tls"] }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 serde_yaml_ng = "0.10.0"
 sys-locale = "0.3.2"
 tao = { version = "0.37.1", default-features = false }
@@ -32,7 +32,7 @@ tracing = "0.1.44"
 tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std", "env-filter", "ansi"] }
 tray-icon = { version = "0.24.2", default-features = false }
-url = "2.5.8"
+url = "2.5.9"
 zeroize = "1.9.1"
 
 [profile.release]
