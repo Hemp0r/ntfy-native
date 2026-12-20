@@ -183,7 +183,11 @@ fn cleanup_removes_old_files() {
     fs::write(&new, b"x").unwrap();
     fs::create_dir(dir.path().join("sub")).unwrap();
     let past = SystemTime::now() - Duration::from_secs(3 * 86400);
-    filetime::set_file_mtime(&old, filetime::FileTime::from_system_time(past)).unwrap();
+    let old_file = fs::OpenOptions::new().write(true).open(&old).unwrap();
+    old_file
+        .set_times(fs::FileTimes::new().set_modified(past))
+        .unwrap();
+    drop(old_file);
     let f = fetcher(dir.path());
     assert_eq!(f.cleanup(Duration::from_secs(86400)).unwrap(), 1);
     assert!(!old.exists());
